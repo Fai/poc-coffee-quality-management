@@ -26,3 +26,6 @@ dist/
 build/
 DOCS
 DOCS.md
+.ai/global
+.ai/domains
+.ai/skills
