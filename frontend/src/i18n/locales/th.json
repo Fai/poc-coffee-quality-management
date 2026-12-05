@@ -11,7 +11,22 @@
     "quality": "คุณภาพ",
     "inventory": "สินค้าคงคลัง",
     "settings": "ตั้งค่า",
-    "logout": "ออกจากระบบ"
+    "logout": "ออกจากระบบ",
+    "roastStudio": "สตูดิโอคั่ว",
+    "roastLibrary": "คลังโปรไฟล์คั่ว",
+    "brewCoach": "โค้ชการชง",
+    "tastingNotes": "บันทึกรสชาติ",
+    "lotPassport": "พาสปอร์ตล็อต",
+    "askChain": "ถามทั้งห่วงโซ่",
+    "menu": "เมนู",
+    "toggleLanguage": "เปลี่ยนภาษา"
+  },
+  "roles": {
+    "switch": "สลับบทบาท",
+    "farm": "ไร่",
+    "roast": "คั่ว",
+    "brew": "ชง",
+    "chain": "ห่วงโซ่"
   },
   "auth": {
     "login": "เข้าสู่ระบบ",
@@ -124,5 +139,26 @@
     "kg": "กก.",
     "offline": "ออฟไลน์",
     "syncing": "กำลังซิงค์..."
+  },
+  "claude": {
+    "live": "สด",
+    "cached": "คำตอบที่บันทึกไว้",
+    "liveHint": "Claude ตอบเมื่อสักครู่",
+    "cachedHint": "คำตอบที่บันทึกไว้ แสดงเพราะติดต่อ Claude ไม่ได้"
+  },
+  "stagePreview": {
+    "note": "หน้านี้กำลังพัฒนา ข้อมูลล็อตด้านบนพร้อมใช้งานแล้ว",
+    "unknownLot": "ไม่พบล็อตรหัส {{id}}",
+    "farm": "ไร่",
+    "altitude": "ความสูง",
+    "metres": "{{value}} ม.",
+    "process": "กระบวนการ",
+    "farmScore": "คะแนนคัปปิ้งจากไร่ (SCA)",
+    "roast": "การคั่ว",
+    "development": "ดีเวลลอปเมนต์ {{value}} %",
+    "brew": "การชง",
+    "extraction": "การสกัด {{value}} %",
+    "cupScore": "คะแนนถ้วยจากบาริสต้า",
+    "brewerSays": "บาริสต้าบอกว่า"
   }
 }
