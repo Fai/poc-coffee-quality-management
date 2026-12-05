@@ -2,9 +2,9 @@
 
 ## 1. Build and tooling
 
-- [ ] 1.1 Fix the two existing type errors and make `npm run build` run `tsc --noEmit` before `vite build`; verify the build exits 0
-- [ ] 1.2 Add `qrcode.react` and `@fontsource/sarabun`, load Sarabun locally instead of Google Fonts; verify the font loads with the network off
-- [ ] 1.3 Add `frontend/.env.example` and `frontend/.env.development` (`VITE_DEMO_MODE=true`); verify `git check-ignore frontend/.env.local` matches
+- [x] 1.1 Fix the two existing type errors and make `npm run build` run `tsc --noEmit` before `vite build`; verify the build exits 0
+- [x] 1.2 Add `qrcode.react` and `@fontsource/sarabun`, load Sarabun locally instead of Google Fonts; verify the font loads with the network off
+- [x] 1.3 Add `frontend/.env.example` and `frontend/.env.development` (`VITE_DEMO_MODE=true`); verify `git check-ignore frontend/.env.local` matches
 
 ## 2. Claude gateway
 

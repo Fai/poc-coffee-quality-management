@@ -25,7 +25,7 @@ export const useAuthStore = create<AuthState>()(
       token: null,
       isAuthenticated: false,
 
-      login: async (email: string, password: string) => {
+      login: async (email: string, _password: string) => {
         // Mock login for demo - accepts any email/password
         const mockToken = 'demo-token-' + Date.now();
         const mockUser = { id: 'demo-user', name: email.split('@')[0], email, business_id: 'demo-business' };
