@@ -5,13 +5,28 @@
   },
   "nav": {
     "dashboard": "Dashboard",
-    "defect": "Defect Detection",
+    "defect": "Defect scan",
     "plots": "Plots",
     "lots": "Lots",
     "quality": "Quality",
     "inventory": "Inventory",
     "settings": "Settings",
-    "logout": "Logout"
+    "logout": "Logout",
+    "roastStudio": "Roast Studio",
+    "roastLibrary": "Roast Library",
+    "brewCoach": "Brew Coach",
+    "tastingNotes": "Tasting Notes",
+    "lotPassport": "Lot Passport",
+    "askChain": "Ask the Chain",
+    "menu": "Menu",
+    "toggleLanguage": "Switch language"
+  },
+  "roles": {
+    "switch": "Switch role",
+    "farm": "Farm",
+    "roast": "Roast",
+    "brew": "Brew",
+    "chain": "Chain"
   },
   "auth": {
     "login": "Login",
@@ -124,5 +139,26 @@
     "kg": "kg",
     "offline": "Offline",
     "syncing": "Syncing..."
+  },
+  "claude": {
+    "live": "Live",
+    "cached": "Cached",
+    "liveHint": "Answered by Claude just now",
+    "cachedHint": "Saved answer, shown because Claude could not be reached"
+  },
+  "stagePreview": {
+    "note": "This screen is still being built. The lot data above is ready for it.",
+    "unknownLot": "No lot with the code {{id}} was found.",
+    "farm": "Farm",
+    "altitude": "Altitude",
+    "metres": "{{value}} m",
+    "process": "Process",
+    "farmScore": "Farm cupping score (SCA)",
+    "roast": "Roast",
+    "development": "development {{value}} %",
+    "brew": "Brew",
+    "extraction": "extraction {{value}} %",
+    "cupScore": "Brewer's cup score",
+    "brewerSays": "Brewer says"
   }
 }

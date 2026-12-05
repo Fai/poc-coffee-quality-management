@@ -4,6 +4,8 @@ export default {
   theme: {
     extend: {
       colors: {
+        // Follows the active role: Layout sets --accent-rgb (see src/roles.ts).
+        accent: 'rgb(var(--accent-rgb) / <alpha-value>)',
         coffee: {
           50: '#FDF8F3',
           100: '#F5E6D3',
