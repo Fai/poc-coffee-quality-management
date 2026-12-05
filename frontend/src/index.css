@@ -3,6 +3,10 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    /* Role accent; coffee 600 until a role sets it. */
+    --accent-rgb: 107 68 35;
+  }
   html {
     font-family: 'Sarabun', sans-serif;
   }
