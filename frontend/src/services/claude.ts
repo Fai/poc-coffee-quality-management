@@ -43,6 +43,8 @@ interface BaseOptions<T> {
   cacheKey: string;
   /** Used when no valid saved file exists for `cacheKey` (e.g. a rule-based answer). */
   fallback?: T | (() => T);
+  /** Model for this call. Defaults to CLAUDE_MODEL; the chat agent passes CLAUDE_CHAT_MODEL. */
+  model?: string;
   effort?: ClaudeEffort;
   maxTokens?: number;
   /** Called with the reasoning summary so far, as it streams. */
@@ -67,6 +69,13 @@ export interface ClaudeAnswer<T> {
 }
 
 export const CLAUDE_MODEL: string = import.meta.env.VITE_CLAUDE_MODEL || 'claude-fable-5-2';
+/** Model for the chat agent (Ask the Chain): fast and cheap, so a conversation feels live. */
+export const CLAUDE_CHAT_MODEL: string = import.meta.env.VITE_CLAUDE_CHAT_MODEL || 'claude-haiku-5-5';
+
+/** Haiku has no server-side refusal fallback, so the parameter is only sent to models that have one. */
+function supportsServerFallback(model: string): boolean {
+  return !model.includes('haiku');
+}
 
 const FALLBACK_BETA = 'server-side-fallback-2026-07-01';
 const DEFAULT_MAX_TOKENS = 32000;
@@ -162,10 +171,10 @@ interface LiveResult {
 
 function buildBody<T>(options: BaseOptions<T>, json: JsonRequest<T> | undefined, withFallbacks: boolean) {
   return {
-    model: CLAUDE_MODEL,
+    model: options.model ?? CLAUDE_MODEL,
     max_tokens: options.maxTokens ?? DEFAULT_MAX_TOKENS,
     stream: true,
-    // Thinking is always on for this model; `summarized` makes the summary stream for the progress panel.
+    // Thinking is adaptive on every model used here; `summarized` makes the summary stream for the progress panel.
     thinking: { type: 'adaptive', display: 'summarized' },
     output_config: {
       effort: options.effort ?? 'medium',
@@ -353,7 +362,7 @@ export async function askClaude<T>(options: BaseOptions<T> & { json?: JsonReques
 
   let live: LiveResult;
   try {
-    live = await streamLive(options, json, true);
+    live = await streamLive(options, json, supportsServerFallback(options.model ?? CLAUDE_MODEL));
   } catch (error) {
     if (error instanceof LiveFailure) return cached(error.reason, error.message);
     throw error;

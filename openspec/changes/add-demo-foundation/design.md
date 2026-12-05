@@ -23,7 +23,9 @@ building, so the live path is verified against a local mock of the Anthropic str
 - **Small dev plugin** adds `GET /api/claude/status` (`{ configured }`, so the UI can skip a doomed call) and, in
   dev only, `POST /api/demo-cache` which saves a live answer as the fallback file for its key (the plan's
   "record the cached fallback once it works", in one click). Keys are restricted to `[a-z0-9.-]`.
-- **Request shape** (raw HTTP, streaming): `model` from `VITE_CLAUDE_MODEL` or `claude-fable-5-2`;
+- **Request shape** (raw HTTP, streaming): `model` from `VITE_CLAUDE_MODEL` or `claude-fable-5-2`, overridable
+  per call; the chat agent (Ask the Chain) uses `CLAUDE_CHAT_MODEL` (`VITE_CLAUDE_CHAT_MODEL` or
+  `claude-haiku-5-5`), which is sent without the fallback parameter because Haiku has no server-side fallback;
   `thinking: {type: "adaptive", display: "summarized"}` so a reasoning summary streams for the progress panel;
   `output_config: {effort, format: {type: "json_schema", schema}}` for parsed JSON; the system prompt block carries
   `cache_control` so repeated demo questions reuse the cached lot record; server-side refusal fallbacks
