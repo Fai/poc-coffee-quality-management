@@ -1,0 +1,20 @@
+schema: spec-driven
+
+# Project context: constraints an agent cannot infer by reading the code.
+context: |
+  Build Day "Seed to Cup" (Claude Code Build Day Bangkok, 5 Dec 2026, 2-minute live demo, no slides).
+  Extends the farmer-only Coffee Quality Management platform to roaster and brewer around one shared
+  object, the Lot Passport. Demo lot: DOI-CHANG-2026-07.
+  Frontend only: never change the Rust backend, migrations or Docker. Everything runs with `npm run dev` in frontend/.
+  Every screen must look complete with the backend switched off (typed mock data in frontend/src/demo/).
+  The Anthropic API key must never reach the browser bundle or git: Claude is called through the Vite
+  dev-server proxy /api/claude, which adds the key server-side.
+  Every Claude call has a saved fallback answer and shows a "live" or "cached" badge.
+  Model: claude-fable-5-2.
+  Every new user-facing string exists in both Thai and English (i18next). Reuse Tailwind, the coffee palette,
+  the Sarabun font, lucide-react icons and recharts.
+  Commit after each phase so there is always a working version to demo.
+
+rules:
+  tasks:
+    - Each task names how it is verified (type check, build, screenshot, or observable behaviour).
